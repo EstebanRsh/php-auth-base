@@ -1,0 +1,34 @@
+# ==========================================================
+# Archivo: .htaccess
+# Ubicacion: api/public/.htaccess
+#
+# Reglas de reescritura de Apache (mod_rewrite).
+# Redirige TODOS los requests a index.php (Front Controller).
+#
+# Sin esto, Apache buscaria archivos fisicos para cada URL:
+#   /api/auth/login -> buscaria la carpeta api/auth/login (no existe)
+#
+# Con esto, Apache dice:
+#   "Si no es un archivo real ni una carpeta real, mandalo a index.php"
+#
+# Requisito: mod_rewrite debe estar activado en Apache (XAMPP lo trae activado).
+#
+# Documentacion:
+#   - mod_rewrite: https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html
+# ==========================================================
+
+# Paso 1: Activar el motor de reescritura
+RewriteEngine On
+
+# Paso 2: Si el request es un archivo real (ej: style.css), no reescribir
+# -f = "is a file" (es un archivo que existe fisicamente)
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Paso 3: Si el request es una carpeta real, no reescribir
+# -d = "is a directory" (es una carpeta que existe fisicamente)
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Paso 4: Todo lo demas, mandarlo a index.php
+# [L] = "Last" (no procesar mas reglas despues de esta)
+# [QSA] = "Query String Append" (conservar los ?parametros de la URL)
+RewriteRule ^ index.php [L,QSA]

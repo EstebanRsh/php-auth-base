@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php api/tests/run_tests.php:*)",
+      "Bash(curl -s \"https://skillicons.dev/icons?i=apache\" -o /tmp/apache_test.svg)",
+      "Bash(echo \"Exit code: $?\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/tandpfun/skill-icons/main/README.md\")",
+      "WebFetch(domain:github.com)",
+      "Bash(curl -s \"https://skillicons.dev/icons?i=xampp\" -o /tmp/xampp_test.svg)",
+      "Bash(curl -s \"https://api.github.com/repos/tandpfun/skill-icons/contents/icons\")",
+      "Bash(python3 -c \"import sys,json; files=[f[''''name''''] for f in json.load\\(sys.stdin\\)]; print\\(''''\\\\n''''.join\\(files\\)\\)\")",
+      "Bash(python3 -c \"import sys,json; files=[f[''''name''''] for f in json.load\\(sys.stdin\\)]; print\\(''''\\\\n''''.join\\(sorted\\(files\\)\\)\\)\")"
+    ]
+  }
+}
